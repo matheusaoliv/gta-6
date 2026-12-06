@@ -30,7 +30,7 @@
     // Estreia do Trailer 1 (04/12/2023, ~18h30 ET) — usada no "percentual da espera".
     trailer1: '2023-12-04T23:30:00Z',
 
-    // Prévias oficiais publicadas em rockstargames.com/VI/music (08/10/2026).
+    // Prévias oficiais publicadas em rockstargames.com/VI/music (seis em 08/10/2026; a CircoLoco depois do lançamento).
     // O áudio é transmitido direto do site oficial; nada é hospedado neste repositório.
     stations: [
       {
@@ -134,8 +134,67 @@
           { t: 101, title: 'Born N Raised', artist: 'DJ Khaled ft. Trick Daddy, Rick Ross & Pitbull' },
           { t: 131, title: 'Dirty South Classics', artist: 'Trick e Trina', dj: true }
         ]
+      },
+      {
+        key: 'circoloco',
+        name: 'CircoLoco Records Radio',
+        genre: 'House e techno underground',
+        hosts: 'DJ Seth e DJ Antonio',
+        color: '#e11b1b',
+        src: MEDIA + 'Circoloco.0-sd~0su.v2t9.mp3',
+        tracks: [
+          { t: 0, title: 'CircoLoco Records Radio', artist: 'DJ Seth e DJ Antonio', dj: true },
+          { t: 26, title: 'Baby', artist: 'Prospa & Murda Beatz' },
+          { t: 48, title: 'CircoLoco Records Radio', artist: 'DJ Seth e DJ Antonio', dj: true },
+          { t: 56, title: 'The Attention Deficit Track', artist: 'Skream & Jackmaster' },
+          { t: 75, title: 'CircoLoco Records Radio', artist: 'DJ Seth e DJ Antonio', dj: true },
+          { t: 81, title: 'COLLECT THE COMMAS', artist: 'PAWSA' },
+          { t: 112, title: 'CircoLoco Records Radio', artist: 'DJ Seth e DJ Antonio', dj: true }
+        ]
       }
     ],
+
+    // Todas as estações do jogo (créditos do jogo, via Consequence e GameSpot; página de música da Rockstar).
+    // key = tem prévia oficial e toca no dial; tag: 'secret' (liberada no jogo) ou 'talk' (só conversa).
+    // n = músicas na estação; ex = alguns exemplos.
+    allStations: [
+      { key: 'flash-fm', name: 'Flash FM', genre: 'Pop', hosts: 'Robyn e Alex Consani', n: 90, ex: ['Charli xcx – Good Ones', 'MGMT – Electric Feel', 'Zara Larsson & PinkPantheress – Midnight Sun'] },
+      { key: 'cocoteo', name: 'Cocoteo FM', genre: 'Latina atual: reggaeton, dembow e bachata', hosts: 'Bad Bunny (El Martillo) e RaiNao (La Gata)', n: 30, ex: ['Bad Bunny – EoO', 'Anuel AA – Amanece', 'Axel Rulay – Si Es Trucho Es Trucho (Remix)'] },
+      { key: 'back-country', name: 'Back Country Radio', genre: 'Country', hosts: 'Morgan Wallen (MW), Lana Del Rey (Delta Dawne) e Jeremy Dufrene (Mud Dog Mike)', n: 25, ex: ['Glen Campbell – Rhinestone Cowboy', 'George Strait – The Fireman', 'George Jones & Johnny Paycheck – You Can Have Her'] },
+      { key: 'afrobank', name: 'AfroBank FM', genre: 'Música africana: amapiano, 3-step e clássicos', hosts: 'Burna Boy (Burna) e Palms Trax (Palmsy)', n: 31, ex: ['Asake – Joha', 'Ayra Starr – SEX BILLS BASS THRILLS', 'Alafia – Assanssan'] },
+      { key: 'the-chamber', name: 'The Chamber 106.6', genre: 'Metal', hosts: 'Kerry King (DJ Kerry) e Tom Araya (DJ Tom), do Slayer, com Brian Posehn', n: 24, ex: ['Slayer – Raining Blood', 'Pantera – I’m Broken', 'Anthrax – I Am the Law'] },
+      { key: 'dirty-south', name: 'Dirty South Classics', genre: 'Rap clássico do Sul dos EUA', hosts: 'Trick Daddy e Trina, com Gucci Mane', n: 39, ex: ['David Banner – Like A Pimp', 'JT Money – Who Dat', 'B.G. – Bling Bling'] },
+      { key: 'circoloco', name: 'CircoLoco Records Radio', genre: 'House e techno underground', hosts: 'Seth Troxler (DJ Seth) e Antonio Carbonaro (DJ Antonio)', n: 27, ex: ['Prospa & Murda Beatz – Baby', 'Skream & Jackmaster – The Attention Deficit Track', 'PAWSA – COLLECT THE COMMAS'] },
+      { name: 'Vice City FM', genre: 'Pop dos anos 80', hosts: '“Weird Al” Yankovic (DJ Al) e Brigitte Nielsen (Madame Brigitte)', n: 71, ex: ['Tears For Fears – Head Over Heels', 'Genesis – Land of Confusion', 'The Cure – Just Like Heaven'] },
+      { name: 'V-Rock', genre: 'Rock clássico e hard rock', hosts: 'Lindsey Buckingham (The Buck) e Michael McDonald (Skipper McD)', n: 71, ex: ['AC/DC – Sin City', 'Aerosmith – Livin’ On The Edge', '38 Special – Rockin’ Into The Night'], note: 'Volta de GTA Vice City (2002), com o abutre no logo.' },
+      { name: 'Emotion 98.3', genre: 'Soft rock dos anos 70 e 80', hosts: 'Doug Stanhope (Doug Van Dyke)', n: 35, ex: ['Air Supply – All Out of Love', 'Bruce Hornsby And The Range – The Way It Is', 'Ace – How Long'], note: 'Outra que volta de GTA Vice City.' },
+      { name: 'Vice City Rap Radio', genre: 'Rap atual', hosts: 'JT e DJ Stevie J; de manhã, Charlamagne tha God e Ivy Rivera no Early AF', n: 92, ex: ['21 Savage – Cookin', 'A$AP Rocky – FLACKITO JODYE', 'A Boogie Wit da Hoodie – Dance With Me'] },
+      { name: 'Honey FM', genre: 'R&B e soul dos anos 90', hosts: 'Chilli e T-Boz, do TLC; Craig Robinson no programa Liquid City', n: 61, ex: ['112 – Dance With Me', 'Anita Baker – Sweet Love', 'Akon – Locked Up'] },
+      { name: 'Radio La Ola', genre: 'Salsa, música cubana e merengue', hosts: 'Gloria e Emilio Estefan', n: 25, ex: ['Benny Moré – Que Bueno Baila Usted', 'Cachao – Descarga Cubana', 'Banda Blanca – Sopa de Caracol'] },
+      { name: 'Stockyard FM', genre: 'Indie dance e eletrônica alternativa', hosts: 'The Dare (Harrison) e PinkPantheress (Victoria)', n: 37, ex: ['!!! – All U Writers', 'ANOTR – Paradise', 'Alex Frankel – Playa Rosa Theme'] },
+      { name: 'Radio On-U', genre: 'Reggae e dub', hosts: 'Adrian Sherwood', n: 16, ex: ['Augustus Pablo – Ras Menilik Congo – Harp', 'Creation Rebel – Frontline Dub', 'Carroll Thompson – I’m So Sorry'] },
+      { name: 'Gloriana Blues Radio', genre: 'Blues', hosts: 'Buddy Guy (DJ Buddy) e Keith Richards (DJ Keith)', n: 23, ex: ['B.B. King – Chains and Things', 'Bo Diddley – I’m a Man', 'Big Mama Thornton – Bumble Bee'] },
+      { name: 'Leonida Jazz Radio', genre: 'Jazz e fusion', hosts: 'Randy Brecker e Stanley Clarke; Yussef Dayes no programa The Nook', n: 36, ex: ['Azymuth – Águia não come mosca', 'Billy Cobham – Crosswind', 'Bob James – Night Crawler'] },
+      { name: 'Symphony FM', genre: 'Música clássica', hosts: 'Yuja Wang', n: 19, ex: ['Shostakovich – Sinfonia nº 5', 'Debussy – Nocturnes: Fêtes', 'Liszt – Les Préludes'] },
+      { name: 'Kaleidoscope FM', genre: 'Música do mundo e covers raros', hosts: 'Jeremy Irons (DJ Dicky)', n: 19, ex: ['Alim Qasimov & Fargana Qasimova – Say It Right', 'Alkistis Protopsalti – Ola Afta Pou Fovamai', 'Don Melody Club – T’ Materiaal'] },
+      { name: 'Worldwide FM', genre: 'Jazz, soul e música do mundo', hosts: 'Gilles Peterson', n: 41, ex: ['Bobby Caldwell – What You Won’t Do for Love', 'Roberta Flack – The First Time Ever I Saw Your Face', 'Digable Planets – Rebirth of Slick'], note: 'Volta de GTA V e GTA Online.' },
+      { name: 'The Vault Radio', tag: 'secret', genre: 'Dance, eletrônica e rave', hosts: 'DJ Pretzel', n: 24, ex: ['Âme – Rej', 'Barry Can’t Swim – Return to Bhibo', 'Adana Twins – My Computer'], note: 'Para liberar: na boate The Vault, no centro de Vice City, escaneie com o celular o pôster da máscara de gás rosa.' },
+      { name: 'The Sniper of La Perle', tag: 'secret', genre: 'Kompa haitiano, rabòday e club', hosts: 'Kodak Black e Michaël Brun', n: 22, ex: ['Alan Cavé – Chokola', 'Barikad Crew – Ou Paka Gangster', '5Lan – Kanpe devan’m'], note: 'Playlist escondida: libera escaneando com o celular vários pôsteres espalhados por Leonida.' },
+      { name: 'WKTT', tag: 'talk', genre: 'Rádio de conversa', hosts: 'The Richard Bastion Show', n: 0, ex: [], note: 'A “We Know the Truth” volta de GTA IV: sátira de rádio conservadora, com ouvintes ao vivo.' },
+      { name: 'The Wipe', tag: 'talk', genre: 'Rádio de conversa', hosts: '', n: 0, ex: [], note: 'Sátira sobre as histórias e os personagens mais esquisitos de Leonida.' }
+    ],
+
+    // Últimas notícias (mais nova primeiro). Datas futuras aparecem como "em breve".
+    news: [
+      { date: '2026-12-11', title: 'Trilha original do Justice', text: 'O álbum com as 30 faixas da trilha de GTA VI chega aos streamings, em CD e em vinil.', src: ['Rockstar', 'https://www.rockstargames.com/VI/music'] },
+      { date: '2026-12-10', title: 'The Game Awards', text: 'GTA VI lidera com 8 indicações. A cerimônia começa às 21h30 de Brasília, com um show da trilha do jogo.', src: ['GameSpot', 'https://www.gamespot.com/articles/gta-6-music-will-take-center-stage-at-the-game-awards/'] },
+      { date: '2026-12-04', title: 'Take-Two derruba ports para PC', text: 'Mais de 10 mil repositórios de versões não oficiais para PC saíram do GitHub. A versão oficial de PC segue sem anúncio.', src: ['TechPowerUp', 'https://www.techpowerup.com/355468/take-two-sends-new-dmca-wave-against-gta-6-pc-ports'] },
+      { date: '2026-12-03', title: 'The Album (Deluxe Edition)', text: 'O álbum de GTA VI ganha 27 faixas extras, com The Dare, Slayyyter, Denzel Curry e outros: são 61 no total.', src: ['Rockstar', 'https://www.rockstargames.com/VI/music'] },
+      { date: '2026-11-30', title: 'Segundo patch', text: 'Mais de 100 correções em missões, clima e áudio. Não trouxe modo de 60 FPS e fechou o truque que destravava 60 FPS no Xbox.', src: ['TrueAchievements', 'https://www.trueachievements.com/news/gta-6-update-november-30-patch-notes'] },
+      { date: '2026-11-20', title: 'Maior estreia da história', text: 'US$ 3,79 bilhões em vendas no primeiro dia e 32,5 milhões de cópias vendidas antes do lançamento, segundo a Take-Two. No Metacritic, nota 99.', src: ['Take-Two', 'https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records'] },
+      { date: '2026-11-19', title: 'Leonida abre as portas', text: 'GTA VI chega ao PlayStation 5 e ao Xbox Series X|S.', src: ['Rockstar', 'https://www.rockstargames.com/VI'] }
+    ],
+
 
     // Vídeos. O "An Extended Look" é servido em MP4 (H.264) pelo CDN de vídeo
     // da própria Rockstar, com legendas oficiais. Os trailers 1 e 2 só existem

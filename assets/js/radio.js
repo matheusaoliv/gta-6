@@ -69,6 +69,7 @@
       this.dock = $('#dock');
 
       this._buildWheel();
+      this._buildDirectory();
       this._buildViz();
       this._bindUI();
       this._applyStation(false);
@@ -82,6 +83,40 @@
     },
 
     /* ---------- construção da interface ---------- */
+    /* lista de todas as estações do jogo; as que têm prévia oficial sintonizam o dial */
+    _buildDirectory: function () {
+      var self = this, box = $('[data-radio-all]'), all = data.allStations || [];
+      if (!box) return;
+      var TAG = { secret: 'Secreta', talk: 'Só conversa' };
+      all.forEach(function (st) {
+        var li = document.createElement('li');
+        var idx = st.key ? stations.map(function (x) { return x.key; }).indexOf(st.key) : -1;
+        li.className = 'sta' + (idx >= 0 ? ' sta--live' : '') + (st.tag ? ' sta--' + st.tag : '');
+        li.innerHTML = '<p class="sta__genre"></p><h4 class="sta__name"></h4><p class="sta__hosts"></p><ul class="sta__ex"></ul><p class="sta__note"></p><p class="sta__meta"></p>';
+        $('.sta__genre', li).textContent = st.genre + (st.tag ? ' · ' + TAG[st.tag] : '');
+        $('.sta__name', li).textContent = st.name;
+        $('.sta__hosts', li).textContent = st.hosts ? 'Com ' + st.hosts : '';
+        st.ex.forEach(function (e) { var x = document.createElement('li'); x.textContent = e; $('.sta__ex', li).appendChild(x); });
+        $('.sta__note', li).textContent = st.note || '';
+        $('.sta__meta', li).textContent = st.n ? st.n + ' músicas' : 'Sem músicas';
+        if (idx >= 0) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sta__play';
+          b.textContent = '▶ Ouvir prévia';
+          b.setAttribute('aria-label', 'Ouvir a prévia oficial da ' + st.name);
+          b.addEventListener('click', function () {
+            self.tune(idx, true);
+            self.wheel.scrollIntoView({ behavior: self.reduce ? 'auto' : 'smooth', block: 'center' });
+          });
+          $('.sta__meta', li).appendChild(b);
+        }
+        ['.sta__hosts', '.sta__note'].forEach(function (c) { var e = $(c, li); if (!e.textContent) e.remove(); });
+        if (!st.ex.length) $('.sta__ex', li).remove();
+        box.appendChild(li);
+      });
+    },
+
     _buildWheel: function () {
       var self = this;
       var step = 360 / stations.length;

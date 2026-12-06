@@ -1,9 +1,13 @@
 <div align="center">
 
-# GTA VI — Contagem Regressiva
+# GTA VI — Já disponível
 
-**Uma contagem regressiva cinematográfica, feita por fã, para o lançamento de
-Grand Theft Auto VI em 19 de novembro de 2026.**
+**Um site cinematográfico, feito por fã, sobre Grand Theft Auto VI, lançado em
+19 de novembro de 2026: notícias, as 24 rádios de Leonida, mapa e segredos.**
+
+Canais: [YouTube](https://www.youtube.com/@gta6nolive) ·
+[TikTok](https://www.tiktok.com/@gta6nolive) ·
+[Instagram](https://www.instagram.com/gta6nolive)
 
 [**▶ Ver ao vivo**](https://matheusaoliv.github.io/gta-6/) ·
 [Recursos](#o-que-tem-no-site) ·
@@ -37,7 +41,7 @@ da página, junto com os trailers 1 e 2.
 |---|---|
 | ![Mergulho pelo logo VI até Vice City](docs/vice-city.jpg) | **Mergulho pelo VI.** O logo vira uma janela recortada sobre Vice City e cresce com o scroll até a imagem tomar a tela inteira. É a assinatura do site oficial, reimaginada. |
 | ![Regiões de Leonida](docs/leonida.jpg) | **Leonida.** As 6 regiões (Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia e Mount Kalaga) trocam com o scroll, com transição em máscara, logos oficiais e um cartão-postal que gira. |
-| ![Rádio Leonida](docs/radio.jpg) | **Rádio Leonida.** Um dial no estilo do jogo com as 6 prévias oficiais das rádios. A lista de faixas é sincronizada, há o aviso de troca de estação igual ao do GTA, chiado de sintonia e um visualizador que reage à música. |
+| ![Rádio Leonida](docs/radio.jpg) | **Rádio Leonida.** Um dial no estilo do jogo com as 7 prévias oficiais das rádios e a lista das 24 estações do jogo. A lista de faixas é sincronizada, há o aviso de troca de estação igual ao do GTA, chiado de sintonia e um visualizador que reage à música. |
 | ![Capa oficial se montando](docs/capa.jpg) | **A capa se monta.** Os 10 painéis da arte oficial voam em 3D e se encaixam com o scroll. |
 | ![Jason e Lucia](docs/personagens.jpg) | **Jason & Lucia e o elenco.** Painéis que se expandem no hover, galerias automáticas e o elenco de apoio em scroll horizontal, com as ilustrações oficiais em camadas. |
 | ![A jornada](docs/jornada.jpg) | **A jornada.** Mostra, com 7 casas decimais, quanto da espera desde o Trailer 1 já passou, mais uma linha do tempo com o marcador "você está aqui". |
@@ -210,8 +214,9 @@ O player próprio tem:
 ## Rádio Leonida
 
 As prévias das rádios são as **oficiais**, publicadas pela Rockstar em
-08/10/2026 em [rockstargames.com/VI/music](https://www.rockstargames.com/VI/music).
-O áudio é transmitido direto de lá, sem cópias neste repositório.
+[rockstargames.com/VI/music](https://www.rockstargames.com/VI/music): seis em
+08/10/2026 e a CircoLoco Records Radio depois do lançamento. O áudio é
+transmitido direto de lá, sem cópias neste repositório.
 
 | Estação | Gênero | Apresentadores |
 |---|---|---|
@@ -221,12 +226,23 @@ O áudio é transmitido direto de lá, sem cópias neste repositório.
 | AfroBank FM | Amapiano e clássicos africanos | Burna e Palmsy |
 | The Chamber 106.6 | Metal | DJ Tom e DJ Kerry |
 | Dirty South Classics | Rap clássico do Sul | Trick e Trina |
+| CircoLoco Records Radio | House e techno underground | DJ Seth e DJ Antonio |
+
+Abaixo do dial fica a lista das **24 estações** do jogo (20 de música, 2 secretas
+e 2 só de conversa), com gênero, apresentadores, quantas músicas cada uma tem e
+alguns exemplos, segundo os créditos do jogo reunidos por Consequence e GameSpot.
+As que têm prévia oficial ganham um botão que sintoniza o dial.
 
 Como o site oficial não libera CORS, o navegador não deixa analisar o áudio em
 tempo real. Para o visualizador reagir à música mesmo assim, o
 [`radio-levels.js`](assets/js/radio-levels.js) guarda a energia de cada prévia
 em 4 bandas de frequência, 20 vezes por segundo, calculada antes e sincronizada
-com o tempo da faixa.
+com o tempo da faixa. Para uma estação nova, baixe a prévia e rode:
+
+```bash
+python3 tools/radio-levels.py <chave-da-estação> prévia.mp3          # grava no radio-levels.js
+python3 tools/radio-levels.py --check flash-fm "Flash FM.mp3"         # compara com o já salvo
+```
 
 ---
 
@@ -268,7 +284,12 @@ Quase todo o conteúdo editável está em [`assets/js/data.js`](assets/js/data.j
   porque o horário oficial de liberação ainda não foi anunciado), `preload` e
   `trailer1`. Os links do Google Agenda e do Outlook seguem essas datas; se
   mudá-las, atualize também o [`assets/gta-vi.ics`](assets/gta-vi.ics).
-- **Rádios:** `stations`, com a URL de cada prévia e os tempos das faixas.
+- **Rádios:** `stations`, com a URL de cada prévia e os tempos das faixas
+  (estão no código da página de música da Rockstar), e `allStations`, a lista
+  das 24 estações.
+- **Notícias:** `news`, mais nova primeiro, com data, texto e fonte. Datas
+  futuras aparecem como "em breve". Os cards de fatos, a linha do tempo e as
+  perguntas frequentes ficam no `index.html`.
 - **Vídeos:** `videos`, com as fontes por qualidade, legendas e links.
 - **Lugares:** `places`, com os textos das regiões.
 
@@ -293,6 +314,7 @@ assets/
   js/player.js             # verificação de idade e player de vídeo
   js/radio.js              # rádio, HUD, visualizador e Media Session
   js/radio-levels.js       # energia pré-calculada das prévias (4 bandas, 20 fps)
+tools/radio-levels.py      # calcula essa energia a partir do MP3 de uma prévia
   js/webgl.js              # shader do hero (dissolve, miragem, aberração cromática, grão)
   js/vendor/               # GSAP 3.15 (ScrollTrigger, SplitText, CustomEase), Lenis 1.3, qrcode-generator 1.4 e Leaflet 1.9.4
   mapa/                    # blocos WebP e mapa.json do mapa de Leonida

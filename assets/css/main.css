@@ -2318,3 +2318,43 @@ a.calopt:hover .calopt__go { color: var(--paper); transform: translateX(3px); }
 .toggle input:checked { background: var(--pink); }
 .toggle input:checked::after { transform: translateX(16px); }
 .toggle input:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+/* ---------- últimas notícias (guia) ---------- */
+.guide__times--one { grid-template-columns: minmax(0, 1fr) !important; }
+.news__list { display: grid; gap: 2px; counter-reset: none; }
+.news__item { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid rgba(69, 240, 209, 0.2); }
+.news__item time { font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.news__item.is-soon time { color: var(--gold); }
+.news__item strong { display: block; font-size: 17px; }
+.news__item p { margin: 4px 0 6px; font-size: 14.5px; color: rgba(255, 244, 234, 0.82); }
+.news__item a { font: 600 12px var(--f-mono); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.news__item a:hover { color: var(--paper); }
+@media (max-width: 560px) { .news__item { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ---------- todas as rádios ---------- */
+.stations-all { max-width: var(--maxw); margin: clamp(56px, 10vh, 110px) auto 0; }
+.stations-all__title { font-family: var(--f-display); font-weight: 900; font-size: clamp(28px, 3.4vw, 46px); line-height: 0.95; text-transform: uppercase; }
+.stations-all__lede { max-width: 70ch; margin: 10px 0 22px; color: var(--muted); font-size: 14.5px; }
+.stations-all__lede a { text-decoration: underline; text-underline-offset: 3px; }
+.stations-all__grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.sta { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 16px; background: rgba(13, 5, 24, 0.62); border: 1px solid var(--line); }
+.sta--live { border-color: rgba(255, 79, 154, 0.45); background: linear-gradient(160deg, rgba(255, 79, 154, 0.12), rgba(13, 5, 24, 0.7) 60%); }
+.sta--secret { border-style: dashed; border-color: rgba(255, 217, 138, 0.45); }
+.sta__genre { font: 600 10.5px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.sta__name { font-family: var(--f-display); font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase; }
+.sta__hosts { font-size: 13.5px; color: var(--paper); }
+.sta__ex { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+.sta__ex li::before { content: "♪ "; color: var(--faint); }
+.sta__note { font-size: 13px; color: var(--muted); }
+.sta__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 6px; font: 600 11px var(--f-mono); color: var(--faint); }
+.sta__play { min-height: 36px; padding: 0 14px; border-radius: 999px; font: 700 11px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #1a0624; background: var(--sun-x); }
+.sta__play:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+/* ---------- nossos canais ---------- */
+.social { display: flex; flex-wrap: wrap; gap: 8px; }
+.social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font: 700 13px var(--f-body); letter-spacing: 0.04em; color: var(--paper); background: rgba(255, 244, 234, 0.08); border: 1px solid rgba(255, 244, 234, 0.2); transition: background-color 0.2s; }
+.social a:hover { background: rgba(255, 244, 234, 0.16); }
+.social svg { width: 18px; height: 18px; fill: currentColor; }
+.menu { overflow-y: auto; }
+.menu .social { margin-top: 22px; }
+.menu .social a { font-family: var(--f-body); font-size: 13px; line-height: 1; text-transform: none; }

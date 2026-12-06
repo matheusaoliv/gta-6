@@ -214,3 +214,5 @@ kbd { display: inline-block; min-width: 1.8em; padding: 1px 6px; border-radius: 
   .seq.is-bad { animation: none; }
   .seq li.is-next { transform: none; }
 }
+
+.gsocial { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }

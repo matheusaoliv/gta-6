@@ -272,6 +272,25 @@
     var earlyLocal = $('[data-early-local]');
     if (earlyLocal) earlyLocal.textContent = EARLY.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' às');
   }
+  // últimas notícias (data.js); datas futuras aparecem como "em breve"
+  var newsList = $('[data-news]');
+  if (newsList && DATA.news) {
+    var today = new Date();
+    DATA.news.forEach(function (n) {
+      var when = new Date(n.date + 'T12:00:00');
+      var li = document.createElement('li');
+      li.className = 'news__item' + (when > today ? ' is-soon' : '');
+      li.innerHTML = '<time></time><div><strong></strong><p></p><a target="_blank" rel="noopener"></a></div>';
+      $('time', li).dateTime = n.date;
+      $('time', li).textContent = (when > today ? 'Em breve · ' : '') + when.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
+      $('strong', li).textContent = n.title;
+      $('p', li).textContent = n.text;
+      $('a', li).href = n.src[1];
+      $('a', li).textContent = n.src[0] + ' ↗';
+      newsList.appendChild(li);
+    });
+  }
+
   function updateGuide(now) {
     regionRows.forEach(function (x) {
       var left = x.at - now;
