@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var V = '20261123c';
+  var V = '20261211a';
   // jsDelivr recusa parte das fotos (o repositório passa do limite de 50 MB dele); o raw do GitHub serve todas
   var PHOTO = 'https://raw.githubusercontent.com/rolux/gtadb.org/main/map/photos/6/L';
   var STORE = 'vi-mapa';
@@ -42,8 +42,11 @@
   var FLAG = [[1, 'Dá para entrar'], [2, 'Não confirmado'], [4, 'Demolido na vida real'], [8, 'Fechado na vida real'], [16, 'Prédio reaproveitado'], [32, 'Espelhado da vida real']];
 
   /* ---------------- estado salvo no aparelho ---------------- */
-  var st = { cats: {}, saved: [], visited: [], only: {} };
+  var st = { cats: {}, saved: [], visited: [], only: {}, show: '', region: '', pins: [] };
   try { st = Object.assign(st, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
+  // versão antiga: o interruptor "esconder os que já visitei" vira o filtro "Faltam"
+  if (!st.show) st.show = st.only.unvisited ? 'missing' : 'all';
+  delete st.only.unvisited;
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} }
   var saved = new Set(st.saved), visited = new Set(st.visited);
   function catOn(id) { return st.cats[id] == null ? CAT[id].on : st.cats[id]; }
@@ -100,7 +103,7 @@
 
     var places = data.places.map(function (p) {
       return { id: p[0], name: p[1], area: p[2], x: p[3], y: p[4], cat: p[5], flags: p[6], real: p[7], lat: p[8], lng: p[9], ph: p[10],
-        key: fold(p[1] + ' | ' + p[2] + ' | ' + p[7]) };
+        key: fold(p[1] + ' | ' + p[2] + ' | ' + p[7]), region: p[2].split(', ').pop() };
     });
     var byId = {};
     places.forEach(function (p) { byId[p.id] = p; });
@@ -118,7 +121,7 @@
       p.m = L.circleMarker([p.y, p.x], {
         renderer: renderer, radius: 3, weight: 1.5, color: '#120720', fillColor: CAT[p.cat].color, fillOpacity: 0.95
       });
-      p.m.on('click', function () { open(p, false); });
+      p.m.on('click', function () { if (!pinMode) open(p, false); });
       p.m.bindTooltip(function () { return label(p); }, { direction: 'top', offset: [0, -4], className: 'mtip' });
     });
     function restyle() {
@@ -225,7 +228,7 @@
       $('input', li).checked = catOn(c.id);
       $('input', li).dataset.cat = c.id;
       $('.cat__name', li).textContent = c.name;
-      $('.cat__n', li).textContent = fmt(counts[c.id]);
+      c.nEl = $('.cat__n', li);
       catList.appendChild(li);
     });
     $$('[data-only]').forEach(function (i) { i.checked = !!st.only[i.dataset.only]; });
@@ -235,7 +238,9 @@
       if (!catOn(p.cat)) return false;
       if (st.only.enter && !(p.flags & 1)) return false;
       if (st.only.photo && !p.ph) return false;
-      if (st.only.unvisited && visited.has(p.id)) return false;
+      if (st.show === 'found' && !visited.has(p.id)) return false;
+      if (st.show === 'missing' && visited.has(p.id)) return false;
+      if (st.region && p.region !== st.region) return false;
       return true;
     }
     function matches(p) {
@@ -265,8 +270,51 @@
     }
     function persistAndApply() {
       st.saved = Array.from(saved); st.visited = Array.from(visited);
-      persist(); apply(); renderSaved();
+      persist(); apply(); renderSaved(); syncProgress();
     }
+
+    /* progresso: visitados por categoria e no total (da região escolhida) */
+    function syncProgress() {
+      var tot = {}, seen = {}, all = 0, done = 0;
+      places.forEach(function (p) {
+        if (st.region && p.region !== st.region) return;
+        tot[p.cat] = (tot[p.cat] || 0) + 1; all++;
+        if (visited.has(p.id)) { seen[p.cat] = (seen[p.cat] || 0) + 1; done++; }
+      });
+      CATS.forEach(function (c) {
+        if (!c.nEl) return;
+        c.nEl.textContent = seen[c.id] ? fmt(seen[c.id]) + '/' + fmt(tot[c.id] || 0) : fmt(tot[c.id] || 0);
+      });
+      $('[data-prog]').textContent = fmt(done) + ' de ' + fmt(all) + ' lugares visitados' + (st.region ? ' em ' + st.region : '');
+      $('[data-prog-bar]').style.width = (all ? 100 * done / all : 0) + '%';
+    }
+
+    /* mostrar: todos, já visitados ou os que faltam */
+    function syncShow() {
+      $$('[data-show]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show === st.show ? 'true' : 'false'); });
+    }
+    $$('[data-show]').forEach(function (b) {
+      b.addEventListener('click', function () { st.show = b.dataset.show; syncShow(); persistAndApply(); });
+    });
+
+    /* região: filtra e enquadra os lugares dela */
+    var regionSel = $('[data-region]');
+    Object.keys(regions).filter(function (r) { return regions[r].n >= 5; }).sort().forEach(function (r) {
+      var o = document.createElement('option');
+      o.value = r;
+      o.textContent = r + ' (' + fmt(regions[r].n) + ')';
+      regionSel.appendChild(o);
+    });
+    if (st.region && !regions[st.region]) st.region = '';
+    regionSel.value = st.region;
+    regionSel.addEventListener('change', function () {
+      st.region = regionSel.value;
+      persistAndApply();
+      var pts = places.filter(function (p) { return p.region === st.region; }).map(function (p) { return [p.y, p.x]; });
+      var pad = window.innerWidth < 900 ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, 180] } : { paddingTopLeft: [panel.getBoundingClientRect().right + 20, 80], paddingBottomRight: [80, 40] };
+      if (pts.length) map.flyToBounds(L.latLngBounds(pts), Object.assign({ duration: REDUCE ? 0 : 0.9, maxZoom: 5 }, pad));
+      else map.flyToBounds(LAND, { duration: REDUCE ? 0 : 0.8 });
+    });
 
     catList.addEventListener('change', function (e) {
       st.cats[e.target.dataset.cat] = e.target.checked;
@@ -471,13 +519,92 @@
     });
     var coord = $('[data-coord]');
     map.on('mousemove', function (e) { coord.textContent = 'x ' + fmt(Math.round(e.latlng.lng)) + ' · y ' + fmt(Math.round(e.latlng.lat)); });
-    map.on('click', function () { if (active && window.innerWidth < 900) setPanel('peek'); });
+    map.on('click', function (e) {
+      if (pinMode) { addPin(e.latlng); return; }
+      if (active && window.innerWidth < 900) setPanel('peek');
+    });
+
+    /* pinos próprios: salvos no aparelho, com link para mandar a alguém */
+    var pinLayer = L.layerGroup().addTo(map), pinMarks = {}, pinMode = false, pinBtn = $('[data-pin]');
+    // margem para o balão não ficar sob o cabeçalho, os botões ou a gaveta do celular
+    var PIN_POP = { autoPanPaddingTopLeft: L.point(16, 80), autoPanPaddingBottomRight: L.point(72, window.innerWidth < 900 ? 190 : 24) };
+    var pinIcon = L.divIcon({ className: 'mpin', html: '<span></span>', iconSize: [26, 34], iconAnchor: [13, 32], popupAnchor: [0, -30] });
+    function pinLink(pn) {
+      return location.href.split('#')[0] + '#xy=' + Math.round(pn.x) + ',' + Math.round(pn.y) + (pn.name ? '&n=' + encodeURIComponent(pn.name) : '');
+    }
+    function pinPopup(pn, temp) {
+      var d = document.createElement('div');
+      d.className = 'spop';
+      d.innerHTML = '<span class="spop__tag">' + (temp ? 'Ponto recebido' : 'Meu pino') + '</span><h3></h3><p class="spop__area"></p><div class="spop__btns"></div>';
+      $('h3', d).textContent = pn.name || 'Ponto sem nome';
+      $('.spop__area', d).textContent = 'x ' + fmt(Math.round(pn.x)) + ' · y ' + fmt(Math.round(pn.y));
+      function btn(label, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', fn); $('.spop__btns', d).appendChild(b); }
+      btn('Copiar link', function () {
+        var url = pinLink(pn);
+        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+          function () { toast('Link do ponto copiado. Mande no Instagram @gta6nolive.'); },
+          function () { window.prompt('Copie o link do ponto:', url); });
+      });
+      if (temp) btn('Salvar nos meus pinos', function () { map.closePopup(); savePin(pn); });
+      else btn('Apagar', function () {
+        st.pins = st.pins.filter(function (x) { return x.id !== pn.id; });
+        persist(); drawPins(); toast('Pino apagado.');
+      });
+      return d;
+    }
+    function drawPins() {
+      pinLayer.clearLayers(); pinMarks = {};
+      st.pins.forEach(function (pn) {
+        pinMarks[pn.id] = L.marker([pn.y, pn.x], { icon: pinIcon, title: pn.name, zIndexOffset: 2000 }).bindPopup(pinPopup(pn), PIN_POP).addTo(pinLayer);
+      });
+      var ol = $('[data-pins]');
+      ol.innerHTML = '';
+      $('[data-npins]').textContent = st.pins.length ? fmt(st.pins.length) : '';
+      if (!st.pins.length) { ol.innerHTML = '<li class="results__empty">Nenhum pino ainda. Use o botão de pino no canto do mapa.</li>'; return; }
+      st.pins.forEach(function (pn) {
+        var li = document.createElement('li');
+        li.innerHTML = '<button type="button" style="--c:#ff4f9a"><span class="r__dot" aria-hidden="true"></span><span class="r__txt"><strong></strong><small></small></span></button>';
+        $('strong', li).textContent = pn.name || 'Ponto sem nome';
+        $('small', li).textContent = 'x ' + fmt(Math.round(pn.x)) + ' · y ' + fmt(Math.round(pn.y));
+        $('button', li).addEventListener('click', function () {
+          if (window.innerWidth < 900) setPanel('peek');
+          map.setView([pn.y, pn.x], Math.max(map.getZoom(), 5));
+          pinMarks[pn.id].openPopup();
+        });
+        ol.appendChild(li);
+      });
+    }
+    function savePin(pn) {
+      var p2 = { id: Date.now(), name: pn.name, x: Math.round(pn.x), y: Math.round(pn.y) };
+      st.pins.push(p2);
+      persist(); drawPins();
+      map.setView([p2.y, p2.x], map.getZoom(), { animate: false });
+      pinMarks[p2.id].openPopup();
+      toast('Pino salvo neste aparelho.');
+    }
+    function setPinMode(on) {
+      pinMode = on;
+      pinBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      map.getContainer().classList.toggle('is-pinning', on);
+      if (on) toast('Toque no lugar do mapa para marcar o ponto.');
+    }
+    function addPin(latlng) {
+      setPinMode(false);
+      var name = window.prompt('Nome do ponto (opcional):', '');
+      if (name === null) return;
+      savePin({ name: name.trim().slice(0, 60), x: latlng.lng, y: latlng.lat });
+    }
+    pinBtn.addEventListener('click', function () { setPinMode(!pinMode); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pinMode) setPinMode(false); });
+    drawPins();
 
     /* início: lugar do link, ou Leonida inteira */
     map.fitBounds(LAND, { animate: false });
     syncRegions();
+    syncShow();
     apply();
     renderSaved();
+    syncProgress();
     msg.hidden = true;
     var m = location.hash.match(/^#l=(\d+)/);
     if (m && byId[m[1]]) { open(byId[m[1]], false); focus(byId[m[1]], 5, false); }
@@ -487,6 +614,13 @@
       if (!sec.box.checked) { sec.box.checked = true; sec.box.dispatchEvent(new Event('change')); }
       map.setView(sec.m.getLatLng(), 4.5, { animate: false });
       sec.m.openPopup();
+    }
+    // ponto recebido por link (#xy=x,y&n=nome)
+    var xy = location.hash.match(/^#xy=(-?\d+),(-?\d+)(?:&n=([^&]*))?/);
+    if (xy) {
+      var got = { x: +xy[1], y: +xy[2], name: xy[3] ? decodeURIComponent(xy[3]).slice(0, 60) : '' };
+      map.setView([got.y, got.x], 5, { animate: false });
+      L.marker([got.y, got.x], { icon: pinIcon, zIndexOffset: 2000 }).bindPopup(pinPopup(got, true), PIN_POP).addTo(map).openPopup();
     }
     if (!(m && byId[m[1]]) && window.innerWidth < 900) setPanel('peek');
   }

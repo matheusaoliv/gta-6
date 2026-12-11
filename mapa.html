@@ -16,11 +16,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
-  <link rel="preload" href="assets/mapa/mapa.json?v=20261123c" as="fetch" crossorigin>
+  <link rel="preload" href="assets/mapa/mapa.json?v=20261211a" as="fetch" crossorigin>
   <link rel="preload" href="assets/fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=20261123c">
-  <link rel="stylesheet" href="assets/css/leaflet.css?v=20261123c">
-  <link rel="stylesheet" href="assets/css/mapa.css?v=20261123c">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261211a">
+  <link rel="stylesheet" href="assets/css/leaflet.css?v=20261211a">
+  <link rel="stylesheet" href="assets/css/mapa.css?v=20261211a">
 </head>
 <body class="map-page">
   <a class="skip-link" href="#busca">Pular para a busca de lugares</a>
@@ -55,10 +55,16 @@
         </div>
 
         <section class="tabpane" data-pane="filtros">
+          <div class="mprog" aria-live="polite"><div class="mprog__bar" aria-hidden="true"><span data-prog-bar></span></div><p data-prog></p></div>
+          <div class="seg" role="group" aria-label="Mostrar">
+            <button type="button" data-show="all" aria-pressed="true">Todos</button>
+            <button type="button" data-show="found" aria-pressed="false">Já visitei</button>
+            <button type="button" data-show="missing" aria-pressed="false">Faltam</button>
+          </div>
+          <label class="field"><span>Região</span><select data-region><option value="">Leonida inteira</option></select></label>
           <div class="quick">
             <label class="toggle"><input type="checkbox" data-only="enter"><span>Só onde dá para entrar</span></label>
             <label class="toggle"><input type="checkbox" data-only="photo"><span>Só com foto</span></label>
-            <label class="toggle"><input type="checkbox" data-only="unvisited"><span>Esconder os que já visitei</span></label>
           </div>
           <div class="cats__head">
             <h2>Segredos</h2>
@@ -74,6 +80,11 @@
             <button type="button" data-all="off">Nenhuma</button>
           </div>
           <ul class="cats" data-cats></ul>
+          <div class="tip">
+            <h2>Achou algo que não tá no mapa?</h2>
+            <p>Toque em <strong>＋ Marcar ponto</strong>, coloque o pino no lugar certo, copie o link e mande pra gente. Os melhores achados entram no mapa com crédito para você.</p>
+            <a class="btn btn--glass" href="https://ig.me/m/gta6nolive" target="_blank" rel="noopener"><span class="btn__label">Mandar no Instagram</span></a>
+          </div>
         </section>
 
         <section class="tabpane" data-pane="lista" hidden>
@@ -81,6 +92,9 @@
         </section>
 
         <section class="tabpane" data-pane="salvos" hidden>
+          <h2 class="saved__head">Meus pinos <span data-npins></span></h2>
+          <ol class="results" data-pins></ol>
+          <h2 class="saved__head">Lugares salvos</h2>
           <ol class="results" data-saved></ol>
         </section>
       </div>
@@ -121,6 +135,7 @@
     <div class="mctl" role="group" aria-label="Controles do mapa">
       <button type="button" data-zoom="in" aria-label="Aproximar">+</button>
       <button type="button" data-zoom="out" aria-label="Afastar">−</button>
+      <button type="button" data-pin aria-pressed="false" aria-label="Marcar um ponto no mapa" title="Marcar ponto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></button>
       <button type="button" data-zoom="home" aria-label="Ver Leonida inteira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM6 15v3h3v2H4v-5h2zm12 0h2v5h-5v-2h3v-3z"/></svg></button>
     </div>
     <p class="mcoord" data-coord aria-hidden="true"></p>
@@ -128,8 +143,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/vendor/leaflet.js?v=20261123c"></script>
-  <script src="assets/js/guias-data.js?v=20261123c"></script>
-  <script src="assets/js/mapa.js?v=20261123c"></script>
+  <script src="assets/js/vendor/leaflet.js?v=20261211a"></script>
+  <script src="assets/js/guias-data.js?v=20261211a"></script>
+  <script src="assets/js/mapa.js?v=20261211a"></script>
 </body>
 </html>

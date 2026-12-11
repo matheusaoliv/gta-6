@@ -92,6 +92,13 @@ cd /tmp/gtadb && git sparse-checkout set --no-cone '/maps/tiles/6/day/[0-6]/' '/
 python3 <este-repo>/tools/build-mapa.py /tmp/gtadb
 ```
 
+No painel de filtros há a barra de progresso (lugares visitados no total e em
+cada categoria), o filtro **Todos / Já visitei / Faltam** e o filtro por região,
+que também enquadra a região no mapa. O botão de pino marca **pontos próprios**,
+salvos no aparelho e listados na aba Salvos; cada um tem um link
+(`mapa.html#xy=x,y&n=nome`) que abre o ponto para quem receber, com a opção de
+salvar. É assim que os seguidores mandam lugares que ainda não estão no mapa.
+
 As fotos de cada lugar (jogo e vida real) são carregadas direto do repositório
 do gtadb no GitHub. O mapa usa o [Leaflet](https://leafletjs.com) 1.9.4 (BSD-2).
 
